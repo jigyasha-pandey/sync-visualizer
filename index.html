@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thread Sync Visualizer — Interactive OS Concepts</title>
+  <meta name="description" content="Interactive visual demonstration of OS thread synchronization mechanisms: Mutex, Semaphore, and Monitor (Producer-Consumer). Explore, learn, and simulate." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══ BACKGROUND EFFECTS ══════════════════════════════ -->
+<canvas id="bg-canvas"></canvas>
+<div class="gradient-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <span class="brand-icon">⚙</span>
+      <span class="brand-text">ThreadSync<span class="brand-accent">.viz</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#simulator" class="nav-link">Simulator</a>
+      <a href="#how-it-works" class="nav-link">Learn</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">
+      Launch Simulator ↗
+    </button>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO SECTION ════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Operating Systems Project
+    </div>
+    <h1 class="hero-title">
+      Visualize <span class="gradient-text">Thread Synchronization</span> Like Never Before
+    </h1>
+    <p class="hero-subtitle">
+      Explore Mutex, Semaphore & Monitor mechanisms through stunning interactive simulations. 
+      Built for learners, by learners.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">
+        <span>Start Exploring</span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <a href="#how-it-works" class="btn-hero-secondary">
+        <span>Learn the Concepts</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Mechanisms</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Threads</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Runs</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-glow"></div>
+    <div class="floating-cards">
+      <div class="float-card fc-1" aria-hidden="true">
+        <span class="fc-icon">🔒</span>
+        <span class="fc-label">Mutex</span>
+      </div>
+      <div class="float-card fc-2" aria-hidden="true">
+        <span class="fc-icon">🚦</span>
+        <span class="fc-label">Semaphore</span>
+      </div>
+      <div class="float-card fc-3" aria-hidden="true">
+        <span class="fc-icon">🔄</span>
+        <span class="fc-label">Monitor</span>
+      </div>
+      <div class="float-card fc-4" aria-hidden="true">
+        <span class="fc-icon">🧵</span>
+        <span class="fc-label">Threads</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES SECTION ════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-badge">What You Get</span>
+      <h2 class="section-title">Three Powerful <span class="gradient-text">Simulations</span></h2>
+      <p class="section-desc">Each mechanism is brought to life with real-time visual feedback and step-by-step execution.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-feature="mutex">
+        <div class="feature-glow"></div>
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🔒</span>
+        </div>
+        <h3 class="feature-name">Mutex Lock</h3>
+        <p class="feature-desc">Only ONE thread accesses the critical section at a time. Others queue and wait for the lock to be released.</p>
+        <div class="feature-tags">
+          <span class="ftag">Mutual Exclusion</span>
+          <span class="ftag">Lock / Unlock</span>
+        </div>
+        <button class="feature-cta" onclick="launchSim('mutex')">Try Mutex →</button>
+      </div>
+      <div class="feature-card featured" data-feature="semaphore">
+        <div class="feature-glow"></div>
+        <div class="feature-ribbon">Popular</div>
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🚦</span>
+        </div>
+        <h3 class="feature-name">Semaphore</h3>
+        <p class="feature-desc">A counting semaphore (value=2) allows up to TWO threads to access the shared resource simultaneously.</p>
+        <div class="feature-tags">
+          <span class="ftag">Counting</span>
+          <span class="ftag">wait() / post()</span>
+        </div>
+        <button class="feature-cta" onclick="launchSim('semaphore')">Try Semaphore →</button>
+      </div>
+      <div class="feature-card" data-feature="monitor">
+        <div class="feature-glow"></div>
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🔄</span>
+        </div>
+        <h3 class="feature-name">Monitor (Producer-Consumer)</h3>
+        <p class="feature-desc">Producers fill a bounded buffer, consumers empty it. Condition variables coordinate the dance.</p>
+        <div class="feature-tags">
+          <span class="ftag">Bounded Buffer</span>
+          <span class="ftag">Condition Vars</span>
+        </div>
+        <button class="feature-cta" onclick="launchSim('monitor')">Try Monitor →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SIMULATOR SECTION ═══════════════════════════════ -->
+<section class="simulator-section" id="simulator">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Interactive</span>
+      <h2 class="section-title">Live <span class="gradient-text">Simulator</span></h2>
+      <p class="section-desc">Select a mechanism, press start, and watch threads come to life.</p>
+    </div>
+
+    <!-- ─── TAB NAVIGATION ──────────────────────────────── -->
+    <nav class="tab-nav" role="tablist" aria-label="Synchronization mechanisms">
+      <button class="tab-btn active" id="tab-mutex"     role="tab" data-tab="mutex"     aria-selected="true">
+        <span class="tab-icon">🔒</span>
+        <span class="tab-text">Mutex</span>
+      </button>
+      <button class="tab-btn"        id="tab-semaphore" role="tab" data-tab="semaphore" aria-selected="false">
+        <span class="tab-icon">🚦</span>
+        <span class="tab-text">Semaphore</span>
+      </button>
+      <button class="tab-btn"        id="tab-monitor"   role="tab" data-tab="monitor"   aria-selected="false">
+        <span class="tab-icon">🔄</span>
+        <span class="tab-text">Monitor</span>
+      </button>
+      <div class="tab-indicator" id="tab-indicator"></div>
+    </nav>
+
+    <!-- ·· EXPLANATION PANEL ·································· -->
+    <section class="explanation-card" id="explanation-panel" aria-live="polite">
+      <!-- Filled dynamically by JS -->
+    </section>
+
+    <!-- ·· CONTROLS ·········································· -->
+    <section class="controls-bar" aria-label="Simulation controls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="btn-start" aria-label="Start simulation">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Start
+        </button>
+        <button class="ctrl-btn" id="btn-pause" aria-label="Pause simulation" disabled>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          Pause
+        </button>
+        <button class="ctrl-btn" id="btn-next" aria-label="Next step" disabled>
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          Step
+        </button>
+        <button class="ctrl-btn danger" id="btn-reset" aria-label="Reset simulation">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset
+        </button>
+      </div>
+      <div class="speed-wrap">
+        <label for="speed-slider" class="speed-label">Speed</label>
+        <input type="range" id="speed-slider" class="speed-slider" min="1" max="5" value="3" aria-label="Simulation speed" />
+        <span class="speed-value" id="speed-display">3×</span>
+      </div>
+    </section>
+
+    <!-- ·· VISUALIZER GRID ···································· -->
+    <section class="viz-grid" aria-label="Visualization area">
+
+      <!-- Thread Cards -->
+      <div class="panel threads-panel">
+        <h2 class="panel-title"><span class="dot dot-blue"></span> Threads</h2>
+        <div class="threads-grid" id="threads-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Central Resource / Critical Section -->
+      <div class="panel resource-panel">
+        <h2 class="panel-title"><span class="dot dot-cyan"></span> <span id="resource-title">Critical Section</span></h2>
+        <div class="resource-box" id="resource-box">
+          <div class="resource-icon" id="resource-icon">🔒</div>
+          <div class="resource-label" id="resource-label">Free</div>
+          <div class="resource-sublabel" id="resource-sublabel"></div>
+        </div>
+        <!-- Semaphore slots (shown only in semaphore mode) -->
+        <div class="sem-slots" id="sem-slots" hidden>
+          <div class="sem-slot" id="slot-0"><span>Slot 1</span></div>
+          <div class="sem-slot" id="slot-1"><span>Slot 2</span></div>
+        </div>
+        <!-- Buffer visualization (shown only in monitor mode) -->
+        <div class="buffer-viz" id="buffer-viz" hidden>
+          <div class="buffer-label">Buffer (max 3)</div>
+          <div class="buffer-cells" id="buffer-cells">
+            <div class="buffer-cell" id="cell-0"></div>
+            <div class="buffer-cell" id="cell-1"></div>
+            <div class="buffer-cell" id="cell-2"></div>
+          </div>
+          <div class="buffer-count">Items: <span id="buf-count">0</span> / 3</div>
+        </div>
+      </div>
+
+      <!-- Status Panel -->
+      <div class="panel status-panel">
+        <h2 class="panel-title"><span class="dot dot-yellow"></span> <span id="status-panel-title">Lock Status</span></h2>
+        <div class="status-list" id="status-list">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+    </section><!-- /viz-grid -->
+
+    <!-- ·· EXECUTION LOG ·································· -->
+    <section class="panel log-panel" aria-label="Execution log">
+      <div class="log-header">
+        <h2 class="panel-title"><span class="dot dot-green"></span> Execution Log</h2>
+        <button class="clear-btn" id="btn-clear-log" aria-label="Clear log">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Clear
+        </button>
+      </div>
+      <div class="log-body" id="log-body" role="log" aria-live="polite">
+        <div class="log-empty">Press <strong>Start</strong> to begin the simulation…</div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS SECTION ════════════════════════════ -->
+<section class="how-section" id="how-it-works">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Education</span>
+      <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+      <p class="section-desc">Understand the core concepts behind each synchronization mechanism.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-number">01</div>
+        <h3 class="how-title">Mutex — Mutual Exclusion</h3>
+        <p class="how-text">A mutex acts like a single key to a room. When Thread A holds the lock, Threads B, C, D must wait in a queue. Once A finishes and unlocks, the next thread in line acquires the lock. This guarantees that shared data is never corrupted by simultaneous writes.</p>
+        <div class="how-code">
+          <code>pthread_mutex_lock(&mutex);</code>
+          <code>// critical section</code>
+          <code>pthread_mutex_unlock(&mutex);</code>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-number">02</div>
+        <h3 class="how-title">Semaphore — Counting Access</h3>
+        <p class="how-text">Unlike a mutex, a counting semaphore allows N threads (where N = semaphore value) to access a resource concurrently. <code>sem_wait()</code> decrements the count; when it hits 0, further threads block. <code>sem_post()</code> increments it, unblocking a waiting thread.</p>
+        <div class="how-code">
+          <code>sem_wait(&sem);   // decrement</code>
+          <code>// access resource</code>
+          <code>sem_post(&sem);   // increment</code>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-number">03</div>
+        <h3 class="how-title">Monitor — Producer & Consumer</h3>
+        <p class="how-text">A monitor encapsulates shared data and condition variables. Producers add items to a bounded buffer; if the buffer is full, they wait on a "not full" condition. Consumers remove items; if the buffer is empty, they wait on a "not empty" condition. Signals coordinate the handoff.</p>
+        <div class="how-code">
+          <code>while(count == MAX) cond_wait(&not_full);</code>
+          <code>buffer[in] = item; count++;</code>
+          <code>cond_signal(&not_empty);</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">⚙</span>
+      <span class="brand-text">ThreadSync<span class="brand-accent">.viz</span></span>
+    </div>
+    <p class="footer-desc">An interactive educational tool for visualizing thread synchronization mechanisms in Operating Systems.</p>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 ThreadSync Visualizer · OS Subject Project</span>
+      <span class="footer-tech">Built with HTML · CSS · JavaScript · C</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
